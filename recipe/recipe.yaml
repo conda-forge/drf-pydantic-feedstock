@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: drf-pydantic
+  version: "2.9.3"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/d/drf-pydantic/drf_pydantic-${{ version }}.tar.gz
+  sha256: 411764ea80355a7fd7c666dc6b731705fd5573c5bcd9c856f2f5d65af8b09d2f
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - pydantic >=2.0.0
+    - djangorestframework >=3.13.0
+
+tests:
+  - python:
+      imports:
+        - drf_pydantic
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: Use pydantic with the Django REST framework
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/georgebv/drf-pydantic
+
+extra:
+  recipe-maintainers:
+    - rxm7706
